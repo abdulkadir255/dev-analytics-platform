@@ -1,16 +1,31 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import type  { LanguagesResponse,ActivityType, UserDataType, RepoParams } from "./typs";
+
 
 
 export const api = createApi({
     reducerPath: "api",
     baseQuery: fetchBaseQuery({
-        baseUrl: "https://api.github.com/repos/facebook/react/"
+        baseUrl: "https://api.github.com/"
     }),
     endpoints: (builder) => ({
-        getPosts: builder.query({
-            query: () => 'languages',
+        getLanguage: builder.query<LanguagesResponse,RepoParams>({
+            query: ({owner, repo}) => `repos/${owner}/${repo}/languages`,
         }),
-    })
+
+        getRepo: builder.query<UserDataType,RepoParams>({
+            query: ({owner,repo}) => `repos/${owner}/${repo}`
+        }),
+
+        getStatesActivity: builder.query<ActivityType,RepoParams>({
+            query: ({owner,repo})=> `repos/${owner}/${repo}/stats/commit_activity`
+        }),
+
+        getSearchItem: builder.query({
+             query: ({query}) => `search/repositories?q=${query}&sort=stars&order=desc`,
+        })
+    }),
 })
 
-export const { useGetPostsQuery } = api;
+
+export const { useGetLanguageQuery,useGetRepoQuery,useGetStatesActivityQuery, useGetSearchItemQuery} = api;

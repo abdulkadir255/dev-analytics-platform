@@ -1,12 +1,17 @@
 
 import './App.css'
-import Dashboard from './components/Dashboard'
-
+import GitCartInfo from './components/Ui-Boxes/GitCartInfo/GitCartInfo'
+import Header from './components/Ui-Boxes/Header/Header'
+import InputBox from './components/Ui-Boxes/Input/InputBox'
 function App() {
 
   return (
     <>
-      <Dashboard/>
+     <div className='px-5'>
+      <Header/>
+      <InputBox/>
+      <GitCartInfo/>
+     </div>     
     </>
   )
 }
