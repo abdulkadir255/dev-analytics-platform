@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type  { LanguagesResponse,ActivityType, UserDataType, RepoParams } from "./typs";
+import  type {  LanguagesResponse, ActivityType,  UserDataType,  RepoParams, SearchType } from "./typs";
 
 
 
@@ -17,11 +17,11 @@ export const api = createApi({
             query: ({owner,repo}) => `repos/${owner}/${repo}`
         }),
 
-        getStatesActivity: builder.query<ActivityType,RepoParams>({
+        getStatesActivity: builder.query<ActivityType[],RepoParams>({
             query: ({owner,repo})=> `repos/${owner}/${repo}/stats/commit_activity`
         }),
 
-        getSearchItem: builder.query({
+        getSearchItem: builder.query<SearchType, {query: string}>({
              query: ({query}) => `search/repositories?q=${query}&sort=stars&order=desc`,
         })
     }),

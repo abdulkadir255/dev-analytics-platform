@@ -8,7 +8,7 @@ interface PropType {
     value: string | number | null | undefined
     text: string
 }
-const GitCartInfoBox = ({ title, icon, value, text }: PropType) => {
+const GitCartInfoBox = ({ title, icon, value, text, }: PropType) => {
     const formattedValue =
     typeof value === "number"
       ? new Intl.NumberFormat("en", {

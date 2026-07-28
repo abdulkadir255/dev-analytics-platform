@@ -1,53 +1,89 @@
 import { Input } from "@/components/ui/input"
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+import { ScrollArea } from "@/components/ui/scroll-area"
 import { useGetSearchItemQuery } from "@/features/analytics/analyticsApi";
-import { useEffect, useState } from "react"
+import { setSelectedRepo } from "@/features/selectedRepoSlice/selectedRepoSlice";
+// import { faLessThanEqual } from "@fortawesome/free-solid-svg-icons/faLessThanEqual";
+import { useEffect, useRef, useState } from "react"
+import { useDispatch } from "react-redux";
 
+
+interface RepoType {
+    owner: {
+        login: string
+    }
+    name: string
+    full_name: string
+    id?: number
+}
 const InputBox = () => {
     const [inputValue, setInputValue] = useState<string>("")
+    const [active, setActive] = useState<boolean>()
     const [text, setText] = useState<string>("");
-    const [searchRepo, setSearchRepo] = useState({
-        owner:"",
-        repo: "",
+    const dispatch = useDispatch()
+    const { data, isLoading } = useGetSearchItemQuery({ query: inputValue }, {
+        skip: inputValue.trim() === "",
     })
 
-    const searchBar = useGetSearchItemQuery({ query: inputValue })
-
-
-    function inputUpdate(e) {
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    function inputUpdate(e: React.ChangeEvent<HTMLInputElement>) {
         setText(e.target.value);
+        setActive(true)
     }
 
     useEffect(() => {
-        const timer = setTimeout(() => {
-            setInputValue(text);
-        }, 100);
-
-        return () => clearTimeout(timer);
+        setInputValue(text);
     }, [text]);
 
 
 
-    const handleRepoClick = (repo) => {
-       setSearchRepo({
-        owner: repo.owner.logo,
-        repo: repo.name,
-       });
-       setText(repo.full_name)
+    const handleRepoClick = (repo: RepoType) => {
+        dispatch(
+            setSelectedRepo({
+                owner: repo.owner.login,
+                repo: repo.name,
+            })
+        );
+        setText(repo.full_name)
+        setActive(false)
     };
 
-    return (
-        <div className="relative">
-            <Input value={text} onChange={inputUpdate} placeholder='Enter Values' className='mt-5 bg-[#ffffff0d] text-sm md:text-base lg:text-lg rounded-sm p-5 font-Outfit border-(--border-ligth) border-1 input' />
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (
+                wrapperRef.current &&
+                !wrapperRef.current.contains(e.target as Node)
+            ) {
+                setActive(false);
+            }
+        };
 
-            <div className={`absolute ${inputValue.length === 0 ? "hidden" : ""}`}>
-                <ScrollArea className="top-full left-0 mt-2 h-[200px] w-full rounded-md border p-4 shadow-lg z-50 bg-[var(--text-primery)] text-[var(--dev-bg-dar)] cursor-pointer">
-                    {searchBar.data?.items?.map((repo) => (
-                        <div onClick={() => handleRepoClick(repo)} key={repo.id}>
-                            <p>{repo.full_name}</p>
-                        </div>
-                    ))}
-                </ScrollArea>
+        document.addEventListener("click", handleClickOutside);
+
+        return () => {
+            document.removeEventListener("click", handleClickOutside);
+        };
+    }, []);
+
+
+
+    return (
+        <div className="relative" ref={wrapperRef}>
+            <Input value={text} onChange={inputUpdate} placeholder='Enter Values' className='mt-5 bg-[#ffffff0d] text-sm md:text-base lg:text-lg rounded-sm p-5 font-Outfit border-(--border-ligth) border input' />
+            <div className={`absolute ${active === false || inputValue.length === 0 ? "hidden" : ""}`}>
+                {/* Scroll Areaa */}
+                {
+                    isLoading ? "" : <>
+                        <ScrollArea className="top-full left-0 mt-2 h-50 w-full rounded-md bg-white text-black py-2  z-50  cursor-pointer">
+                            {data?.items.map((repo) => (
+                                <div onClick={() => handleRepoClick(repo)} key={repo.id} className="">
+                                    <p className="font-Outfit font-normal text-sm my-2 underline px-2">{repo.full_name}</p>
+                                </div>
+                            ))}
+                        </ScrollArea>
+                    </>
+                }
+
+                {/*  */}
             </div>
         </div>
     )

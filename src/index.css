@@ -1,12 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Kameron:wght@400..700&family=Outfit:wght@100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Black+Ops+One&family=Changa+One:ital@0;1&family=Germania+One&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Griffy&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Kameron:wght@400..700&family=Outfit:wght@100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
-
-
 
 @theme inline {
   /* project font */
@@ -67,6 +65,7 @@
   --font-Roboto-Mono: : "Roboto Mono", sans-serif;
   --font-Kameron: "Kameron", serif;
   --font-JetBrains-Mono: "JetBrains Mono", monospace;
+  --font-Bitcount: "Bitcount Grid Double";
   /*  */
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -102,13 +101,15 @@
   --sidebar-ring: oklch(0.708 0 0);
   /* project css */
   --dev-bg-dar: #0f1419;
+  --dev-footer-dark: black;
   --text-primery: #e5e7eb;
   --text-secondary: #9ca3af;
   --dev-primary: #8b5cf6;
+  --hr-secondary: 20%;
   --text-muted: #6b7280;
-  --bg-from:#734bc928;
-  --bg-via:#734bc933;
-  --bg-to:#2716472d;
+  --bg-from: #734bc928;
+  --bg-via: #734bc933;
+  --bg-to: #2716472d;
   --border-ligth: #333844;
   /*  */
 }
@@ -149,7 +150,7 @@
 
 body {
   background: var(--dev-bg-dar);
-  color: var(--text-primery)
+  color: var(--text-primery);
 }
 
 @layer base {
@@ -164,8 +165,23 @@ body {
   }
 }
 
-
-.input:focus{
+.input:focus {
   border-color: #8b5cf6;
   border-width: 1px;
+}
+
+.activityBoxStyle{
+  @apply w-full mt-5 border border-(--border-ligth) flex flex-col gap-5 p-5 rounded-lg
+}
+
+.bgMutedCss{
+ @apply bg-linear-to-r from-(--bg-from) via-(--bg-via) to-(--bg-to)
+}
+
+.iconStyle{
+ @apply  text-sm md:text-xl cursor-pointer mx-1
+}
+
+.waterMark{
+  font-family: "Germania One";
 }
