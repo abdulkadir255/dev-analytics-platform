@@ -20,7 +20,7 @@ const InputBox = () => {
     const [active, setActive] = useState<boolean>()
     const [text, setText] = useState<string>("");
     const dispatch = useDispatch()
-    const { data, isLoading } = useGetSearchItemQuery({ query: inputValue }, {
+    const { data, isLoading, isError, error } = useGetSearchItemQuery({ query: inputValue }, {
         skip: inputValue.trim() === "",
     })
 
@@ -65,24 +65,59 @@ const InputBox = () => {
     }, []);
 
 
+    const renderRepoData = () => {
+
+        if (isError) {
+            let message = "Something went wrong.";
+
+            if ("status" in error) {
+                if (typeof error.data === "string") {
+                    message = error.data;
+                } else if (
+                    error.data &&
+                    typeof error.data === "object" &&
+                    "message" in error.data
+                ) {
+                    message = String(error.data.message);
+                }
+            } else if (error.message) {
+                message = error.message;
+            }
+
+            return <p className="font-Google text-red-500">{message}</p>
+        }
+
+
+        if (data?.items.length === 0) {
+            return (
+                <p className="font-Google text-center">
+                    No repositories found.
+                </p>
+            );
+        }
+
+        if (data) {
+            return (
+                data.items.map((repo) => (
+                    <div onClick={() => handleRepoClick(repo)} key={repo.id} className="">
+                        <p className="font-Outfit font-normal text-sm my-2 underline px-2">{repo.full_name}</p>
+                    </div>
+                ))
+            )
+        }
+        return null;
+    }
 
     return (
         <div className="relative" ref={wrapperRef}>
-            <Input value={text} onChange={inputUpdate} placeholder='Enter Values' className='mt-5 bg-[#ffffff0d] text-sm md:text-base lg:text-lg rounded-sm p-5 font-Outfit border-(--border-ligth) border input' />
+            <Input value={text} onChange={inputUpdate} placeholder='Enter Values' className='mt-5 bg-[#9e919134] text-sm md:text-base lg:text-lg rounded-sm p-5 font-Outfit border-(--border-ligth) border input' />
             <div className={`absolute ${active === false || inputValue.length === 0 ? "hidden" : ""}`}>
                 {/* Scroll Areaa */}
-                {
-                    isLoading ? "" : <>
-                        <ScrollArea className="top-full left-0 mt-2 h-50 w-full rounded-md bg-white text-black py-2  z-50  cursor-pointer">
-                            {data?.items.map((repo) => (
-                                <div onClick={() => handleRepoClick(repo)} key={repo.id} className="">
-                                    <p className="font-Outfit font-normal text-sm my-2 underline px-2">{repo.full_name}</p>
-                                </div>
-                            ))}
-                        </ScrollArea>
-                    </>
-                }
-
+                {!isLoading && (
+                    <ScrollArea className="top-full left-0 mt-2 h-50 w-60 rounded-md bg-white text-black py-2 z-50 cursor-pointer">
+                        {renderRepoData()}
+                    </ScrollArea>
+                )}
                 {/*  */}
             </div>
         </div>

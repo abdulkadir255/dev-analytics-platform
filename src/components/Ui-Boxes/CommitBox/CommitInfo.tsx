@@ -1,6 +1,7 @@
 
 import { type IconDefinition} from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { memo } from "react"
 
 type propType = {
   value: number | undefined,
@@ -22,4 +23,4 @@ const CommitInfo = ({value,heading,icon,info}:propType) => {
   )
 }
 
-export default CommitInfo
+export default memo(CommitInfo)

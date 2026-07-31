@@ -62,7 +62,7 @@
   --font-Outfit: "Outfit", sans-serif;
   --font-Google-Sans: "Google Sans", sans-serif;
   --font-Roboto-Condensed: "Roboto Condensed", sans-serif;
-  --font-Roboto-Mono: : "Roboto Mono", sans-serif;
+  --font-Roboto-Mono: "Roboto Mono", sans-serif;
   --font-Kameron: "Kameron", serif;
   --font-JetBrains-Mono: "JetBrains Mono", monospace;
   --font-Bitcount: "Bitcount Grid Double";
@@ -100,21 +100,39 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   /* project css */
+  --dev-bg-dar: #dbdbd7d2;
+  --dev-footer-dark: #0A2947;
+  --text-primery: #1f1d1d;
+  --text-secondary: #646363;
+  --dev-primary: #0f1216;
+  --hr-secondary: 100%;
+  --text-muted: rgb(59, 59, 53);
+  --footer-text-secondery: #9ca3af; 
+  --footer-text-primery:#e5e7eb;
+  --bg-from: rgba(255, 255, 255, 0.377);
+  --bg-via: rgba(255, 255, 255, 0.233);
+  --bg-to: rgba(255, 255, 255, 0.521);
+  --border-ligth: #1b1b1b8e;
+  /*  */
+}
+
+.dark {
+
+  /* project css */
   --dev-bg-dar: #0f1419;
   --dev-footer-dark: black;
   --text-primery: #e5e7eb;
   --text-secondary: #9ca3af;
   --dev-primary: #8b5cf6;
-  --hr-secondary: 20%;
-  --text-muted: #6b7280;
+  --footer-text-primery:#e5e7eb;
+  --text-muted: #6b7280; 
+  --footer-text-secondery: #9ca3af; 
   --bg-from: #734bc928;
   --bg-via: #734bc933;
   --bg-to: #2716472d;
   --border-ligth: #333844;
   /*  */
-}
 
-.dark {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -166,7 +184,7 @@ body {
 }
 
 .input:focus {
-  border-color: #8b5cf6;
+  border-color: var(--dev-primary);
   border-width: 1px;
 }
 

@@ -1,0 +1,29 @@
+import { Button } from "@/components/ui/button";
+import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { useEffect, useState } from "react";
+import type { IconDefinition } from "@fortawesome/free-solid-svg-icons";
+
+
+
+const DarkMode = () => {
+
+    const [isDark, setIsDark] = useState(false);
+    const [modeIcon, setModeIcon] = useState<IconDefinition>(faSun)
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark", isDark);
+    }, [isDark]);
+
+    const activeMode = () => {
+        setIsDark(prev => !prev);
+        setModeIcon(isDark? faMoon : faSun)
+    };
+
+
+    return (
+        <Button onClick={activeMode} variant="outline" className="border-0 cursor-pointer rounded-2xl"><FontAwesomeIcon icon={modeIcon} /></Button>
+    )
+}
+
+export default DarkMode

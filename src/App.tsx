@@ -1,13 +1,13 @@
 
 import './App.css'
 import CommitBox from './components/Ui-Boxes/CommitBox/CommitBox'
+import Contributions from './components/Ui-Boxes/Contributions/Contributions'
 import Footer from './components/Ui-Boxes/Footer/Footer'
 import GitCartInfo from './components/Ui-Boxes/GitCartInfo/GitCartInfo'
 import Header from './components/Ui-Boxes/Header/Header'
 import HeroSetion from './components/Ui-Boxes/HeroSection/HeroSetion'
 import InputBox from './components/Ui-Boxes/Input/InputBox'
 import LanguageBox from './components/Ui-Boxes/LanguageBox/LanguageBox'
-import MotionDemo from './components/Ui-Boxes/MotionDemo'
 function App() {
 
   return (
@@ -21,9 +21,11 @@ function App() {
           <LanguageBox />
           <CommitBox />
         </div>
+        <Contributions/>
       </div>
+
       <Footer />
-      <MotionDemo/>
+
     </>
   )
 }

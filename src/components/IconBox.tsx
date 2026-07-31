@@ -23,16 +23,16 @@ type Props = {
     bottom?: string;
 };
 
-type positionTyep = "week" | "month" | "year"
+type PositionType  = "week" | "month" | "year"
 const IconBox = ({ icon, top = "Top", bottom = "Bottom", right = "Right", heading = "Panel Position" }: Props) => {
-    const [position, setPosition] = useState<positionTyep>("week")
+    const [position, setPosition] = useState<PositionType>("week")
     const dispatch = useDispatch<AppDispatch>()
     useEffect(() => {
         dispatch(setFilter(position))
     }, [position])
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger render={<Button className="border-(--text-secondary) cursor-pointer  bg-(--dev-bg-dar) "><FontAwesomeIcon className="text-[11px] md:text-[13px] lg:text-[14px]" icon={icon} /></Button>} />
+            <DropdownMenuTrigger render={<Button className="cursor-pointer "><FontAwesomeIcon className="text-[11px] md:text-[13px] lg:text-[14px]" icon={icon} /></Button>} />
             <DropdownMenuContent className="w-32">
                 <DropdownMenuGroup>
                     <DropdownMenuLabel>{heading}</DropdownMenuLabel>

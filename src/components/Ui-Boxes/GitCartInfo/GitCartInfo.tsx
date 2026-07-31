@@ -8,6 +8,10 @@ import { faGlobe } from "@fortawesome/free-solid-svg-icons/faGlobe";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/app/store";
+import { motion } from "motion/react";
+import { useMemo } from "react";
+import Alert from "../Alert";
+import { enterAnimation } from "@/animations";
 
 
 interface CartType {
@@ -21,45 +25,58 @@ interface CartType {
 
 const GitCartInfo = () => {
     const { owner, repo } = useSelector(
-        (state:RootState) => state.selectedRepo
+        (state: RootState) => state.selectedRepo
     );
 
 
-    const repoQuery = useGetRepoQuery({ owner: owner, repo: repo })
-
-    const CartObj: CartType[] = [
+    const repoQuery = useGetRepoQuery(
+        { owner, repo },
         {
-            title: "Language",
-            icon: faLanguage,
-            value: repoQuery?.data?.language,
-            key: 1,
-            text: "Programing language detected",
-        },
-        {
-            title: "Network",
-            value: repoQuery?.data?.network_count,
-            icon: faCircleNodes,
-            text: "User Network Counter",
-            key: 2,
-        },
-        {
-            title: "Subscribers",
-            value: repoQuery?.data?.subscribers_count,
-            icon: faGlobe,
-            text: "User Subscribers detected",
-            key: 3,
-        },
-        {
-            title: "Watchers",
-            value: repoQuery?.data?.watchers_count,
-            icon: faEye,
-            text: "User watchers detected",
-            key: 4,
+            skip: !owner || !repo,
         }
-    ];
+    )
+
+    const cardItems: CartType[] = useMemo(() => {
+        return [
+            {
+                title: "Language",
+                icon: faLanguage,
+                value: repoQuery.data?.language,
+                key: 1,
+                text: "Programming language detected",
+            },
+            {
+                title: "Network",
+                value: repoQuery.data?.network_count,
+                icon: faCircleNodes,
+                text: "User Network Counter",
+                key: 2,
+            },
+            {
+                title: "Subscribers",
+                value: repoQuery.data?.subscribers_count,
+                icon: faGlobe,
+                text: "User Subscribers detected",
+                key: 3,
+            },
+            {
+                title: "Watchers",
+                value: repoQuery.data?.watchers_count,
+                icon: faEye,
+                text: "User watchers detected",
+                key: 4,
+            },
+        ];
+    }, [repoQuery.data]);
+
+     if(repoQuery.isError){
+        return (
+          <Alert error ={repoQuery.error}/>
+        )
+      }
 
     return (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
+        <motion.div variants={enterAnimation} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
             {repoQuery.isLoading ? (<Skeletons>
                 <Skeleton className="h-8 w-48" />
                 <Skeleton className="h-4 w-full" />
@@ -67,11 +84,13 @@ const GitCartInfo = () => {
                 <Skeleton className="h-20 w-full" />
             </Skeletons>) :
                 (
-                    CartObj.map((items) => {
-                        return <GitCartInfoBox key={items.key} title={items.title} icon={items.icon} text={items.text} value={items.value} />
-                    })
+                    cardItems.map((items) => (
+                            <motion.div key={items.key} whileHover={{ scale: 1.03 }}>
+                                <GitCartInfoBox title={items.title} icon={items.icon} text={items.text} value={items.value} />
+                            </motion.div>
+                        ))
                 )}
-        </div>
+        </motion.div>
     )
 }
 

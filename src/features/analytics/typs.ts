@@ -43,3 +43,11 @@ interface typeObj {
 export interface SearchType {
     items: typeObj[]
 }
+
+export interface ContriButionDataType {
+    login: string
+    id: number
+    avatar_url: string
+    contributions: number
+    html_url: string
+} 

@@ -15,7 +15,7 @@ export const lowestCommit = (data: ChartItem[]):bestCommitValueType | undefined 
             }
         })
 
-        console.log(lowestCommitValue.name);
+        // console.log(lowestCommitValue.name);
         
     return lowestCommitValue
 }

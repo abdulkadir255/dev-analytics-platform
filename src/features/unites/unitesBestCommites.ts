@@ -14,7 +14,7 @@ export const bestCommit = (data: ChartItem[]):bestCommitValueType | undefined =>
                 bestCommitValue.name = item.label
             }
         })
-        console.log(bestCommitValue.name7);
+        // console.log(bestCommitValue.name7);
         
     return bestCommitValue
 }
