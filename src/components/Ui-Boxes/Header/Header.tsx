@@ -35,7 +35,7 @@ const Header = () => {
       </div>
       <div className="md:hidden ">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button className=" text-[clamp(1.2rem,2vw,1.6rem)]"><FontAwesomeIcon className="text-(--text-primery) " icon={faBars} /></Button>} />
+          <DropdownMenuTrigger render={<Button  className="bg-transparent text-[clamp(1.2rem,2vw,1.6rem)]"><FontAwesomeIcon className="text-(--text-primery) " icon={faBars} /></Button>} />
           <DropdownMenuContent className="w-25 md:w-35 lg:w-40">
             <DropdownMenuGroup>
               <DropdownMenuLabel>My Account</DropdownMenuLabel>
@@ -53,7 +53,7 @@ const Header = () => {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem className="text-red-500">
               Log out
               <DropdownMenuShortcut>⇧⌘Q</DropdownMenuShortcut>
             </DropdownMenuItem>

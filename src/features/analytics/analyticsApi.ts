@@ -1,34 +1,34 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import  type {  LanguagesResponse,ContriButionDataType, ActivityType,  UserDataType,  RepoParams, SearchType } from "./typs";
+import type { LanguagesResponse, ContriButionDataType, ActivityType, UserDataType, RepoParams, SearchType } from "./typs";
 
 
 
 export const api = createApi({
     reducerPath: "api",
     baseQuery: fetchBaseQuery({
-        baseUrl: "https://api.github.com/"
+        baseUrl: "http://localhost:5000/api/github/"
     }),
     endpoints: (builder) => ({
-        getLanguage: builder.query<LanguagesResponse,RepoParams>({
-            query: ({owner, repo}) => `repos/${owner}/${repo}/languages`,
+        getLanguage: builder.query<LanguagesResponse, RepoParams>({
+            query: ({ owner, repo }) => `languages/${owner}/${repo}`,
         }),
 
-        getRepo: builder.query<UserDataType,RepoParams>({
-            query: ({owner,repo}) => `repos/${owner}/${repo}`
+        getRepo: builder.query<UserDataType, RepoParams>({
+            query: ({ owner, repo }) => `repo/${owner}/${repo}`
         }),
 
-        getStatesActivity: builder.query<ActivityType[],RepoParams>({
-            query: ({owner,repo})=> `repos/${owner}/${repo}/stats/commit_activity`
+        getStatesActivity: builder.query<ActivityType[], RepoParams>({
+            query: ({ owner, repo }) => `activity/${owner}/${repo}`
         }),
 
-        getSearchItem: builder.query<SearchType, {query: string}>({
-             query: ({query}) => `search/repositories?q=${query}&sort=stars&order=desc`,
+        getSearchItem: builder.query<SearchType, { query: string }>({
+            query: ({ query }) => `search?q=${encodeURIComponent(query)}`,
         }),
-        getContriButionData: builder.query<ContriButionDataType[],RepoParams>({
-             query: ({owner,repo})=> `repos/${owner}/${repo}/contributors`
+        getContriButionData: builder.query<ContriButionDataType[], RepoParams>({
+            query: ({ owner, repo }) => `contributors/${owner}/${repo}`
         })
     }),
 })
 
 
-export const { useGetLanguageQuery,useGetRepoQuery,useGetStatesActivityQuery, useGetSearchItemQuery,useGetContriButionDataQuery} = api;
+export const { useGetLanguageQuery, useGetRepoQuery, useGetStatesActivityQuery, useGetSearchItemQuery, useGetContriButionDataQuery } = api;

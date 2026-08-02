@@ -22,7 +22,7 @@ const DarkMode = () => {
 
 
     return (
-        <Button onClick={activeMode} variant="outline" className="border-0 cursor-pointer rounded-2xl"><FontAwesomeIcon icon={modeIcon} /></Button>
+        <Button onClick={activeMode}  className="border-0 cursor-pointer bg-(--text-primery) text-(--dev-bg-dar) rounded-2xl"><FontAwesomeIcon icon={modeIcon} /></Button>
     )
 }
 
