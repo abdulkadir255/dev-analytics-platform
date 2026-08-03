@@ -6,7 +6,7 @@ import type { LanguagesResponse, ContriButionDataType, ActivityType, UserDataTyp
 export const api = createApi({
     reducerPath: "api",
     baseQuery: fetchBaseQuery({
-        baseUrl: "http://localhost:5000/api/github/"
+        baseUrl: import.meta.env.VITE_API_URL
     }),
     endpoints: (builder) => ({
         getLanguage: builder.query<LanguagesResponse, RepoParams>({
@@ -29,6 +29,9 @@ export const api = createApi({
         })
     }),
 })
+
+console.log(import.meta.env.VITE_API_URL);
+
 
 
 export const { useGetLanguageQuery, useGetRepoQuery, useGetStatesActivityQuery, useGetSearchItemQuery, useGetContriButionDataQuery } = api;
