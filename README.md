@@ -2,7 +2,7 @@
 
 A GitHub analytics dashboard that pulls complete public repository data — language distribution, commit trends, contributor stats, and repo metrics — all in one clean interface.
 
-![RepoLens Dashboard](GitDev/screenShot.png)
+![RepoLens Dashboard](GitDev/screenshot.png)
 
 🔗 **Live Demo:** [repolens-rho.vercel.app](https://repolens-rho.vercel.app/)
 📦 **Repository:** [github.com/abdulkadir255/dev-analytics-platform](https://github.com/abdulkadir255/dev-analytics-platform)
