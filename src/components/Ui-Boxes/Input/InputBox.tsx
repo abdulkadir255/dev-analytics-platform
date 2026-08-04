@@ -87,7 +87,7 @@ const InputBox = () => {
     const renderContent = () => {
         if (isLoading) {
             return (
-                <p className="p-3 text-sm font-Outfit">
+                <p className="p-3 text-sm font-Outfit w-50">
                     Searching...
                 </p>
             );
@@ -109,7 +109,7 @@ const InputBox = () => {
             }
 
             return (
-                <p className="p-3 text-red-500 text-sm">
+                <p className="p-3 text-red-500 text-sm w-50">
                     {message}
                 </p>
             );
@@ -117,7 +117,7 @@ const InputBox = () => {
 
         if (!data || data.items.length === 0) {
             return (
-                <p className="p-3 text-sm">
+                <p className="p-3 text-sm w-50">
                     No repositories found.
                 </p>
             );

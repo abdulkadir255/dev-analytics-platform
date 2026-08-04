@@ -39,31 +39,31 @@ const GitCartInfo = () => {
     const cardItems: CartType[] = useMemo(() => {
         return [
             {
-                title: "Language",
+                title: "Primary Language",
                 icon: faLanguage,
                 value: repoQuery.data?.language,
                 key: 1,
-                text: "Programming language detected",
+                text: "Primary language used",
             },
             {
                 title: "Network",
                 value: repoQuery.data?.network_count,
                 icon: faCircleNodes,
-                text: "User Network Counter",
+                text: "Repository forks",
                 key: 2,
             },
             {
                 title: "Subscribers",
                 value: repoQuery.data?.subscribers_count,
                 icon: faGlobe,
-                text: "User Subscribers detected",
+                text: "Users subscribed to updates",
                 key: 3,
             },
             {
                 title: "Watchers",
                 value: repoQuery.data?.watchers_count,
                 icon: faEye,
-                text: "User watchers detected",
+                text: "Users watching this repository",
                 key: 4,
             },
         ];
